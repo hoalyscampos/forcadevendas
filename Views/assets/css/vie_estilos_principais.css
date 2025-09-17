@@ -1,0 +1,1134 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        /* Spinner de carregamento */
+        .loading-spinner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            display: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .app-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            display: none;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: rgba(231,76,60,0.8);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard */
+        .dashboard-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .hero-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .main-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-color, #3498db);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .menu-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-item.pessoas { --accent-color: #3498db; }
+        .menu-item.produtos { --accent-color: #e74c3c; }
+        .menu-item.pedidos { --accent-color: #f39c12; }
+        .menu-item.relatorios { --accent-color: #9b59b6; }
+
+        .menu-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: var(--accent-color, #3498db);
+        }
+
+        .menu-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .menu-subtitle {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #3498db;
+            border: none;
+            color: white;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--card-color, #3498db);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(52,152,219,0.3);
+        }
+
+        .btn-success { background: #27ae60; }
+        .btn-warning { background: #f39c12; }
+        .btn-danger { background: #e74c3c; }
+        .btn-info { background: #17a2b8; }
+
+        /* PaginaÃ§Ã£o */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .pagination button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .pagination button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .pagination .page-info {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 120px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .product-code {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .product-stock {
+            font-size: 12px;
+            color: #e74c3c;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #ecf0f1;
+            padding: 10px 0 20px 0;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 50;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            color: #7f8c8d;
+        }
+
+        .nav-item.active {
+            color: #3498db;
+            background: rgba(52,152,219,0.1);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .nav-text {
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        /* Cart */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+        }
+
+        .total-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .total-final {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            padding-top: 10px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 15px;
+                padding-bottom: 100px;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 10px;
+            }
+
+            .main-menu {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-ativo {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inadimplente {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-bloqueado {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-pendente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(231,76,60,0.3);
+            z-index: 40;
+            transition: all 0.3s ease;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+        }
+
+/* SEÇÃO DE MODAIS - LINHA 615 - CORRIGIDA */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200; /* Base para modais normais */
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 400px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* HIERARQUIA ESPECÍFICA DE MODAIS */
+/* Modal de Seleção de Cliente (base) */
+#seletorClienteModal {
+    z-index: 200 !important;
+}
+
+/* Modal de Detalhes do Cliente (deve ficar por cima) */
+#clienteModal {
+    z-index: 350 !important;
+}
+
+/* Modal de Detalhes do Produto */
+#produtoModal {
+    z-index: 350 !important;
+}
+
+/* Todos os modais que devem ficar por cima dos seletores */
+#detalhesPedidoModal {
+    z-index: 350 !important;
+}
+
+/* Modal de Filtro Cliente */
+#seletorClienteFiltroModal {
+    z-index: 200 !important;
+}
+
+/* Modal de Cadastro Cliente */
+#cadastroClienteModal {
+    z-index: 250 !important;
+}
+
+/* Modal da Câmera (mais alto de todos) */
+#modalCamera {
+    z-index: 400 !important;
+}
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+/* Responsividade para modais */
+@media (min-width: 768px) {
+    #detalhesPedidoModal .modal-content {
+        min-width: 700px !important;
+        min-height: 500px !important;
+    }
+    
+    #seletorClienteFiltroModal .modal-content {
+        min-width: 600px !important;
+        min-height: 400px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .modal-content {
+        margin: 10px !important;
+        padding: 15px !important;
+        border-radius: 12px !important;
+    }
+    
+    /* Ajustar grid dos detalhes do pedido para mobile */
+    #detalhesPedidoContent .grid-2fr-1fr {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* MELHORAR CADASTRO DE CLIENTE NO MOBILE */
+    #cadastroClienteModal .modal-content {
+        max-width: 98% !important;
+        margin: 5px !important;
+        padding: 10px !important;
+    }
+    
+    /* Grid de documentos: 3 colunas -> 1 coluna no mobile */
+    #formCadastroCliente div[style*="grid-template-columns: 1fr 1fr 1fr"] {
+        display: block !important;
+    }
+    
+    #formCadastroCliente div[style*="grid-template-columns: 1fr 1fr 1fr"] .form-group {
+        margin-bottom: 15px !important;
+    }
+    
+    /* Grid de endereço: 2fr 1fr -> 1 coluna no mobile */
+    #formCadastroCliente div[style*="grid-template-columns: 2fr 1fr"] {
+        display: block !important;
+    }
+    
+    /* Grid de 2 colunas no mobile fica em 1 coluna também */
+    #formCadastroCliente div[style*="grid-template-columns: 1fr 1fr"] {
+        display: block !important;
+    }
+    
+    #formCadastroCliente div[style*="grid-template-columns: 1fr 1fr"] .form-group {
+        margin-bottom: 15px !important;
+    }
+    
+    /* Ajustar altura do modal para mobile */
+    #cadastroClienteModal div[style*="max-height: 70vh"] {
+        max-height: 75vh !important;
+        padding: 5px !important;
+    }
+    
+    /* Botões do modal footer em mobile */
+    #cadastroClienteModal .modal-footer {
+        flex-direction: column !important;
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+    
+    #cadastroClienteModal .modal-footer .btn {
+        width: 100% !important;
+        padding: 12px !important;
+    }
+    
+    /* Melhorar campos select e input no mobile */
+    #formCadastroCliente .form-control {
+        font-size: 16px !important; /* Evita zoom no iOS */
+        padding: 12px !important;
+        height: auto !important;
+    }
+    
+    #formCadastroCliente select.form-control {
+        background-size: 12px !important;
+    }
+    
+    /* Cards menores no mobile */
+    #formCadastroCliente .card {
+        margin-bottom: 12px !important;
+    }
+    
+    #formCadastroCliente .card-header {
+        padding: 10px !important;
+    }
+    
+    #formCadastroCliente .card-title {
+        font-size: 14px !important;
+    }
+    
+    /* Preview da foto menor no mobile */
+    #cadastroClienteModal #previewFoto {
+        width: 120px !important;
+        height: 120px !important;
+    }
+    
+    /* Botões da foto em coluna no mobile */
+    #cadastroClienteModal div[style*="display: flex; gap: 10px; justify-content: center"] {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+}
+
+/* Melhorarias gerais para telas pequenas */
+@media (max-width: 480px) {
+    #cadastroClienteModal .modal-header h3 {
+        font-size: 16px !important;
+    }
+    
+    #cadastroClienteModal .close-btn {
+        font-size: 18px !important;
+        padding: 5px !important;
+    }
+}
+
+/* Botões de busca inline com campos */
+.form-group-with-button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: end;
+}
+
+.form-group-with-button .form-group {
+    margin-bottom: 0;
+}
+
+.form-group-with-button .btn {
+    height: 42px;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+/* Status de validação */
+#statusDocumento {
+    margin-top: 3px;
+    display: block;
+    font-weight: 500;
+}
+
+/* Responsividade para botões de busca */
+@media (max-width: 767px) {
+    /* No mobile, botões ficam embaixo do campo */
+    #formCadastroCliente div[style*="grid-template-columns: 1fr auto"] {
+        display: block !important;
+    }
+    
+    #formCadastroCliente div[style*="grid-template-columns: 1fr auto"] button {
+        width: 100% !important;
+        margin-top: 8px !important;
+        height: 44px !important;
+    }
+    
+    /* Ajustar height dos botões no mobile */
+    .form-group-with-button .btn {
+        height: 44px !important;
+        width: 100% !important;
+        margin-top: 8px !important;
+    }
+}
+
+/* Modal da Câmera */
+#modalCamera {
+    z-index: 300 !important;
+}
+
+#modalCamera .modal-content {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+#cameraVideo {
+    background: #000;
+    border-radius: 8px;
+    border: 2px solid #ecf0f1;
+}
+
+/* Responsividade do modal da câmera */
+@media (max-width: 767px) {
+    #modalCamera .modal-content {
+        margin: 10px !important;
+        max-width: 95% !important;
+        max-height: 95% !important;
+        padding: 10px !important;
+    }
+    
+    #cameraVideo {
+        width: 100% !important;
+        max-width: none !important;
+        height: 250px !important;
+    }
+    
+    #modalCamera .btn {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 8px !important;
+        font-size: 14px !important;
+    }
+    
+    #modalCamera .btn i {
+        margin-right: 4px;
+    }
+    
+    /* Botões em linha no mobile */
+    #modalCamera div[style*="display: flex"] {
+        flex-direction: row !important;
+        justify-content: space-between !important;
+    }
+}
+
+/* Preview da foto melhorado */
+#previewFoto {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px dashed #ddd !important;
+    position: relative;
+    overflow: hidden;
+}
+
+#previewFoto:hover {
+    border-color: #3498db !important;
+}
+
+#previewFoto img {
+    transition: transform 0.3s ease;
+}
+
+#previewFoto:hover img {
+    transform: scale(1.05);
+}
+
+/* Melhorar botões de foto */
+#formCadastroCliente .btn[onclick*="tirarFoto"] {
+    background: #3498db;
+    border-color: #3498db;
+}
+
+#formCadastroCliente .btn[onclick*="selecionarFoto"] {
+    background: #9b59b6;
+    border-color: #9b59b6;
+}
+
+#formCadastroCliente .btn[onclick*="excluirFoto"] {
+    background: #e74c3c;
+    border-color: #e74c3c;
+}
+
+/* Loading spinner para câmera */
+.camera-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 18px;
+}
+
+/* Indicador de câmera ativa */
+.camera-active::after {
+    content: "🔴 REC";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(231, 76, 60, 0.9);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ✅ ESTILOS PARA INDICAÇÃO DE RESTRIÇÕES */
+.cliente-com-restricao {
+    border: 2px solid #ff6b6b !important;
+    background-color: #fff5f5 !important;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+    color: #856404;
+    border-radius: 4px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+/* Melhorias para filtros de pedidos no mobile */
+@media (max-width: 767px) {
+    /* Reduzir espaçamento nos filtros */
+    .card-header {
+        padding: 8px 12px !important;
+    }
+    
+    .form-label {
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        color: #555 !important;
+        margin-bottom: 3px !important;
+    }
+    
+    .form-control, .form-select {
+        font-size: 14px !important;
+        padding: 8px !important;
+        border-radius: 6px !important;
+    }
+    
+    /* Select de status maior no mobile */
+    select#filtroStatus {
+        min-height: 40px !important;
+        background-size: 16px !important;
+    }
+}
+
+/* Filtros ultra-compactos para pedidos */
+@media (max-width: 767px) {
+    /* Reduzir ainda mais os espaçamentos nos filtros de pedidos */
+    #pedidos .card {
+        margin-bottom: 12px !important;
+    }
+    
+    #pedidos .card-header {
+        padding: 6px 10px !important;
+        min-height: unset !important;
+    }
+    
+    #pedidos .card-title {
+        font-size: 13px !important;
+        margin: 0 !important;
+        line-height: 1.2 !important;
+    }
+    
+    /* Labels mais compactos */
+    #pedidos .form-label {
+        font-size: 11px !important;
+        font-weight: 500 !important;
+        color: #666 !important;
+        margin-bottom: 1px !important;
+        line-height: 1.2 !important;
+    }
+    
+    /* Campos de input e select uniformes e compactos */
+    #pedidos .form-control {
+        font-size: 13px !important;
+        padding: 5px 8px !important;
+        border-radius: 4px !important;
+        height: 34px !important;
+        border: 1px solid #ddd !important;
+        line-height: 1.2 !important;
+    }
+    
+    /* Select específico do status */
+    #pedidos select#filtroStatus {
+        background-size: 14px !important;
+        background-position: calc(100% - 8px) center !important;
+        padding-right: 28px !important;
+    }
+    
+    /* Botões compactos */
+    #pedidos .btn {
+        font-size: 13px !important;
+        padding: 6px 10px !important;
+        height: 34px !important;
+        border-radius: 4px !important;
+        line-height: 1.2 !important;
+    }
+    
+    /* Reduzir espaçamento entre grids */
+    #pedidos div[style*="grid-template-columns"] {
+        gap: 6px !important;
+        margin-bottom: 4px !important;
+    }
+    
+    /* Última linha de botões */
+    #pedidos div[style*="margin-top: 8px"] {
+        margin-top: 6px !important;
+    }
+    
+    /* Container dos filtros */
+    #pedidos .card > div[style*="padding"] {
+        padding: 6px 10px !important;
+    }
+}
+
+/* Ajustes específicos para campos de data no mobile */
+@media (max-width: 767px) {
+    #pedidos input[type="date"] {
+        -webkit-appearance: none !important;
+        background: white !important;
+        font-family: inherit !important;
+    }
+    
+    #pedidos input[type="date"]::-webkit-calendar-picker-indicator {
+        opacity: 0.6;
+        cursor: pointer;
+    }
+}
+
+/* Otimizações gerais para mobile - espaçamentos mínimos */
+@media (max-width: 767px) {
+    /* Reduzir margens e paddings globalmente na tela de pedidos */
+    #pedidos * {
+        margin-bottom: 0 !important;
+    }
+    
+    #pedidos .form-group {
+        margin-bottom: 2px !important;
+    }
+    
+    /* Altura mínima dos elementos interativos para touch */
+    #pedidos input, #pedidos select, #pedidos button {
+        min-height: 34px !important;
+        touch-action: manipulation;
+    }
+    
+    /* Otimizar uso do espaço vertical */
+    #pedidos .grid-2fr-1fr {
+        row-gap: 4px !important;
+    }
+}
